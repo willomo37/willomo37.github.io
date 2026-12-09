@@ -1,0 +1,66 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Where Scotland's Gaelic speakers live, 2022",
+    "subtitle": "Number of people aged 3+ with any Gaelic skills, by council area. Source: Scotland's Census 2022 (UV208a)"
+  },
+  "width": 400,
+  "height": 500,
+  "projection": {"type": "mercator"},
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/LAD_SCT_2026_05.json",
+        "format": {"type": "topojson", "feature": "geog"}
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e3e3e3",
+        "stroke": "white",
+        "strokeWidth": 0.5
+      }
+    },
+    {
+      "data": {
+        "url": "  https://raw.githubusercontent.com/willomo37/willomo37.github.io/refs/heads/main/council_points.csv"
+      },
+      "transform": [
+        {
+          "lookup": "name",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/willomo37/willomo37.github.io/refs/heads/main/gaelic_people.csv"
+            },
+            "key": "name",
+            "fields": ["gaelic_people"]
+          }
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "color": "#08519c",
+        "opacity": 0.7,
+        "stroke": "white"
+      },
+      "encoding": {
+        "longitude": {"field": "longitude", "type": "quantitative"},
+        "latitude": {"field": "latitude", "type": "quantitative"},
+        "size": {
+          "field": "gaelic_people",
+          "type": "quantitative",
+          "title": "People with Gaelic skills",
+          "scale": {"range": [10, 500]}
+        },
+        "tooltip": [
+          {"field": "name", "title": "Council area"},
+          {
+            "field": "gaelic_people",
+            "title": "People with Gaelic skills",
+            "format": ","
+          }
+        ]
+      }
+    }
+  ],
+  "config": {}
+}

@@ -50,6 +50,9 @@
         <a href="#week5">CC5</a>
         <a href="#week6">CC6</a>
         <a href="#week7">CC7</a>
+        <a href="#week8">CC8</a>
+        <a href="#week9">CC9</a>
+        <a href="#week10">CC10</a>
     </nav>
 
     <!-- WEEK ONE -->
@@ -220,18 +223,73 @@
     <!-- WEEK Seven  -->
     <details class="week" id="week7" open>
         <summary>Coding Challenge Seven</summary>
-
         <section>
             <div class="chart-description">
-                <h3>Chart 10: A Look at US Unemployment Since 1990 </h3>
+                <h3>Chart 12: Where are Scotlands Gaelic Speakers? </h3>
             </div>
-            <figure id="Location10"></figure>
+            <figure id="Location12"></figure>
         </section>
-            
-    
-            
-</section>
-    </div>
+          </section>
+            <div class="chart-description">
+               <p>
+                This coordinate map shows the number of people (aged 3+) in each Scottish council area with any Gaelic skills. Highland, Glasgow City, and Na h-Eileanan Siar have the highest number of people with Gaelic skills while Shetland Islands
+    and Orkney Islands have the lowest. Data is from Scotland's 2022 Census. 
+                </p>
+            </div>
+        <section>
+            <div class="chart-description">
+                <h3>Chart 13: What percentage of Scotland's Council Areas Have Gaelic Skills? </h3>
+            </div>
+            <figure id="Location13"></figure>
+        </section>
+        </section>
+            <div class="chart-description">
+               <p>
+                This chloropleth map shows the percentage of people (aged 3+) in each Scottish council area with any Gaelic skills. Highland and Na h-Eileanan Siar have the highest percentage of people with Gaelic skills while most areas sit below 2%. Data is from Scotland's 2022 Census. 
+                </p>
+            </div>  
+    </section>
+    </details>
+
+
+      <!-- WEEK Eight -->
+    <details class="week" id="week8" open>
+        <summary>Coding Challenge Eight</summary>
+        <section>
+            <div class="chart-description">
+                <h3>Chart 14: What is the Trend in Scotland's Gaelic Speakers? </h3>
+            </div>
+            <figure id="Location14"></figure>
+        </section>
+    </details>
+
+      <!-- WEEK Nine -->
+    <details class="week" id="week9" open>
+        <summary>Coding Challenge Nine</summary>
+        <section>
+            <div class="chart-description">
+                <h3>Chart 15: How Does Gaelic Usage Vary by Age Group? </h3>
+            </div>
+            <figure id="Location15"></figure>
+        </section>
+    </details>
+
+      <!-- WEEK Ten -->
+    <details class="week" id="week10" open>
+        <summary>Coding Challenge Ten</summary>
+        <section>
+            <div class="chart-description">
+                <h3>Chart 16: What is the Distribution of Gaelic Speakers Across Scotland? </h3>
+            </div>
+            <figure id="Location16"></figure>
+        </section>
+    </details>
+            </div>
+            <figure id="Location12"></figure>
+        </section>
+          </section>
+            <div class="chart-description">
+              
 </section>
     </details>
 
@@ -247,6 +305,8 @@
     let chart9 = "Improved Pew Chart.json";
     let chart10 = "US Unemployment API.json";
     let chart11 = "Week 5 Chart 2.json";
+    let chart12 = "gaelic_people.json";
+    let chart13 = "gaelic_share.json";
 
     const siteFont = "-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif";
 
@@ -288,6 +348,8 @@
         draw('#Location9', chart9);
         draw('#Location10', chart10);
         draw('#Location11', chart11);
+        draw('#Location12', chart12);
+        draw('#Location13', chart13);
     });
 </script>
 </body>

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Gaelic skills across Scotland, 2022",
+    "subtitle": "% of people aged 3+ with any Gaelic skills, by council area. Source: Scotland's Census 2022 (UV208a)"
+  },
+  "width": 400,
+  "height": 500,
+  "data": {
+    "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/LAD_SCT_2026_05.json",
+    "format": {"type": "topojson", "feature": "geog"}
+  },
+  "transform": [
+    {
+      "lookup": "properties.name",
+      "from": {
+        "data": {
+          "url": "https://raw.githubusercontent.com/willomo37/willomo37.github.io/refs/heads/main/gaelic_share.csv"
+        },
+        "key": "name",
+        "fields": ["gaelic_share"]
+      }
+    }
+  ],
+  "projection": {"type": "mercator"},
+  "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.5},
+  "encoding": {
+    "color": {
+      "condition": {"test": "!isValid(datum.gaelic_share)", "value": "#e3e3e3"},
+      "field": "gaelic_share",
+      "type": "quantitative",
+      "title": "% with Gaelic skills",
+      "scale": {
+        "type": "threshold",
+        "domain": [1, 2, 5, 10],
+        "range": ["#deebf7", "#9ecae1", "#6baed6", "#3182bd", "#08519c"]
+      },
+      "legend": {"type": "symbol", "symbolType": "square", "symbolSize": 200}
+    },
+    "tooltip": [
+      {"field": "properties.name", "title": "Council area"},
+      {"field": "gaelic_share", "title": "% with Gaelic skills"}
+    ]
+  },
+  "config": {}
+}
