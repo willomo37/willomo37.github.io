@@ -26,7 +26,7 @@ img {
 h1, h2, h3, h4 {
   color: #1d1d1f;
   letter-spacing: -0.02em;
-  margin: 24px 0 12px;
+  margin: 0 0 12px;
 }
 
 .big {
@@ -55,6 +55,7 @@ h3 {
 p {
   font-weight: 400;
   color: #424245;
+  margin-top: 0;
   margin-bottom: 1em;
 }
 
@@ -142,7 +143,7 @@ a:hover { text-decoration: underline; }
 
 /* ---------- Chart sections ---------- */
 section {
-  padding: 8px 0 32px;
+  padding: 28px 0 32px;
   margin: 0;
   border-top: 1px solid #e8e8ed;
 }
@@ -152,7 +153,7 @@ section:first-of-type { border-top: none; }
 figure {
   display: flex;
   justify-content: center;
-  margin: 16px 0 0;
+  margin: 16px 0 8px;
   overflow-x: auto;
 }
 
@@ -253,3 +254,6 @@ figure {
 }
 a { color: inherit; }
 a:hover { opacity: 0.7; }
+/* tighten the gap under the week title when it's open */
+.week[open] summary {
+  padding-bottom: 12px;

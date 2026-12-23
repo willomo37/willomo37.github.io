@@ -1,0 +1,142 @@
+{
+  "config": {"view": {"continuousWidth": 300, "continuousHeight": 300}},
+  "layer": [
+    {
+      "mark": {"type": "area", "color": "#1f6f8b", "opacity": 0.15},
+      "encoding": {
+        "x": {"field": "date", "title": null, "type": "temporal"},
+        "y": {"field": "p10", "scale": {"zero": false}, "type": "quantitative"},
+        "y2": {"field": "p90"}
+      }
+    },
+    {
+      "mark": {"type": "area", "color": "#1f6f8b", "opacity": 0.3},
+      "encoding": {
+        "x": {"field": "date", "title": null, "type": "temporal"},
+        "y": {"field": "p25", "scale": {"zero": false}, "type": "quantitative"},
+        "y2": {"field": "p75"}
+      }
+    },
+    {
+      "mark": {"type": "line", "color": "#1f6f8b", "point": true},
+      "encoding": {
+        "tooltip": [
+          {"field": "year", "type": "quantitative"},
+          {"field": "median", "type": "quantitative"},
+          {"field": "p25", "type": "quantitative"},
+          {"field": "p75", "type": "quantitative"},
+          {"field": "n", "type": "quantitative"}
+        ],
+        "x": {"field": "date", "title": null, "type": "temporal"},
+        "y": {
+          "field": "median",
+          "scale": {"zero": false},
+          "title": "Pounds (£)",
+          "type": "quantitative"
+        }
+      }
+    }
+  ],
+  "data": {"name": "data-a0c91da841793f3e8e7b14c8f1575c30"},
+  "height": 280,
+  "title": {
+    "text": "The Price of Chicken Tikka Masala in the UK 2017-2025",
+    "subtitle": "Median, middle half and middle 80% of prices. Source: LSE Growth Lab, AutoCPI (menu photos)"
+  },
+  "width": 450,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-a0c91da841793f3e8e7b14c8f1575c30": [
+      {
+        "year": 2017,
+        "p10": 5.95,
+        "p25": 6.75,
+        "median": 7.495,
+        "p75": 8.95,
+        "p90": 11.322000000000003,
+        "n": 348,
+        "date": "2017-01-01T00:00:00"
+      },
+      {
+        "year": 2018,
+        "p10": 6.4,
+        "p25": 6.99,
+        "median": 7.95,
+        "p75": 8.99,
+        "p90": 10.95,
+        "n": 581,
+        "date": "2018-01-01T00:00:00"
+      },
+      {
+        "year": 2019,
+        "p10": 6,
+        "p25": 7.095,
+        "median": 8.09,
+        "p75": 9.615,
+        "p90": 12,
+        "n": 527,
+        "date": "2019-01-01T00:00:00"
+      },
+      {
+        "year": 2020,
+        "p10": 6.225,
+        "p25": 7,
+        "median": 8.25,
+        "p75": 9.5225,
+        "p90": 11.745000000000001,
+        "n": 416,
+        "date": "2020-01-01T00:00:00"
+      },
+      {
+        "year": 2021,
+        "p10": 6,
+        "p25": 6.995,
+        "median": 8.45,
+        "p75": 9.95,
+        "p90": 11.95,
+        "n": 571,
+        "date": "2021-01-01T00:00:00"
+      },
+      {
+        "year": 2022,
+        "p10": 6.95,
+        "p25": 7.95,
+        "median": 9.025,
+        "p75": 10.9,
+        "p90": 12.5,
+        "n": 920,
+        "date": "2022-01-01T00:00:00"
+      },
+      {
+        "year": 2023,
+        "p10": 7.5,
+        "p25": 8.745000000000001,
+        "median": 10,
+        "p75": 11.99,
+        "p90": 13.95,
+        "n": 1128,
+        "date": "2023-01-01T00:00:00"
+      },
+      {
+        "year": 2024,
+        "p10": 7.49,
+        "p25": 8.9,
+        "median": 10.305,
+        "p75": 12.1875,
+        "p90": 14,
+        "n": 1474,
+        "date": "2024-01-01T00:00:00"
+      },
+      {
+        "year": 2025,
+        "p10": 7.938000000000001,
+        "p25": 8.99,
+        "median": 10.75,
+        "p75": 12.95,
+        "p90": 14.29,
+        "n": 1837,
+        "date": "2025-01-01T00:00:00"
+      }
+    ]
+  }
+}

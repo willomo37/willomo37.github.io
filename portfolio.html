@@ -257,11 +257,31 @@
         <summary>Coding Challenge Eight</summary>
         <section>
             <div class="chart-description">
-                <h3>Chart 14: What is the Trend in Scotland's Gaelic Speakers? </h3>
+                <h3>Chart 14: The price of Chicken Tikka Masala in the UK </h3>
             </div>
             <figure id="Location14"></figure>
         </section>
+          </section>
+            <div class="chart-description">
+               <p>
+                Using LSE Growth Lab menu-photo prices, I trimmed the top and bottom 1% of chicken tikka masala prices to remove outliers. Chart 14 plots the median, middle half, and middle 80% of prices, 2017-2025. 
+                </p>
+            </div>
+        <section>
+            <div class="chart-description">
+                <h3>Chart 15: Mapping Chicken Tikka Masala Prices in the UK </h3>
+            </div>
+            <figure id="Location15"></figure>
+        </section>
+        </section>
+            <div class="chart-description">
+               <p>
+                Chart 15 maps 2025 median prices by region, mostly near £9.99 or £10.99.
+                </p>
+            </div>  
+    </section>
     </details>
+    
 
       <!-- WEEK Nine -->
     <details class="week" id="week9" open>
@@ -307,6 +327,8 @@
     let chart11 = "Week 5 Chart 2.json";
     let chart12 = "gaelic_people.json";
     let chart13 = "gaelic_share.json";
+    let chart14 = "Tikka.Masala.chart.json";
+    let chart15 = "Tikka.Masala.Map.json";
 
     const siteFont = "-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif";
 
@@ -350,6 +372,8 @@
         draw('#Location11', chart11);
         draw('#Location12', chart12);
         draw('#Location13', chart13);
+        draw('#Location14', chart14);
+        draw('#Location15', chart15);
     });
 </script>
 </body>

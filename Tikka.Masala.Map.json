@@ -1,0 +1,86 @@
+{
+  "config": {"view": {"continuousWidth": 300, "continuousHeight": 300}},
+  "layer": [
+    {"mark": {"type": "geoshape", "fill": "#e3e3e3", "stroke": "white"}},
+    {
+      "mark": {"type": "geoshape", "stroke": "white"},
+      "encoding": {
+        "color": {
+          "field": "median",
+          "scale": {"scheme": "blues", "domain": [9, 12]},
+          "title": "£ a dish",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {"field": "properties.name", "title": "Region", "type": "nominal"},
+          {
+            "field": "median",
+            "format": ".2f",
+            "title": "Median (£)",
+            "type": "quantitative"
+          },
+          {
+            "field": "count",
+            "format": ",",
+            "title": "Prices",
+            "type": "quantitative"
+          },
+          {"field": "venues", "title": "Venues", "type": "quantitative"}
+        ]
+      },
+      "transform": [
+        {
+          "lookup": "properties.id",
+          "from": {
+            "data": {"name": "data-8100f52c0ab5cc8861e5f38b27d3b5a5"},
+            "key": "itl1_id",
+            "fields": ["median", "count", "venues"]
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/ITL1_UK_2025.json",
+    "format": {"type": "topojson", "feature": "geog"}
+  },
+  "height": 420,
+  "projection": {"type": "mercator"},
+  "title": {
+    "text": "The Price of a Chicken Tikka Masala by Region, 2025",
+    "subtitle": "Source: LSE Growth Lab, AutoCPI (menu photos)"
+  },
+  "width": 320,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-8100f52c0ab5cc8861e5f38b27d3b5a5": [
+      {"itl1_id": "TLC", "median": 9.99, "count": 45, "venues": 33},
+      {
+        "itl1_id": "TLD",
+        "median": 10.969999999999999,
+        "count": 208,
+        "venues": 136
+      },
+      {"itl1_id": "TLE", "median": 10, "count": 167, "venues": 114},
+      {"itl1_id": "TLF", "median": 9.95, "count": 71, "venues": 57},
+      {"itl1_id": "TLG", "median": 9.99, "count": 288, "venues": 194},
+      {
+        "itl1_id": "TLH",
+        "median": 10.620000000000001,
+        "count": 56,
+        "venues": 35
+      },
+      {"itl1_id": "TLI", "median": 10.95, "count": 539, "venues": 340},
+      {"itl1_id": "TLJ", "median": 10.99, "count": 125, "venues": 80},
+      {"itl1_id": "TLK", "median": 10.95, "count": 47, "venues": 36},
+      {"itl1_id": "TLL", "median": 10.99, "count": 129, "venues": 93},
+      {"itl1_id": "TLM", "median": 10.95, "count": 134, "venues": 79},
+      {
+        "itl1_id": "TLN",
+        "median": 11.245000000000001,
+        "count": 28,
+        "venues": 12
+      }
+    ]
+  }
+}
