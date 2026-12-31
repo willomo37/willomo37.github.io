@@ -1,0 +1,335 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {"url": "https://willomo37.github.io/daf-project/daf_buildup.csv"},
+  "vconcat": [
+    {
+      "title": {
+        "text": "Where each year's growth came from (US$ billions)",
+        "subtitle": "Total change in assets is shown under each year. The black line is the S&P 500's price return (right axis).",
+        "anchor": "start",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "subtitleFontSize": 12,
+        "subtitleColor": "#424245"
+      },
+      "width": 560,
+      "height": 320,
+      "resolve": {"scale": {"y": "independent"}},
+      "layer": [
+        {
+          "params": [
+            {
+              "name": "selT",
+              "select": {"type": "point", "fields": ["series"]},
+              "bind": "legend"
+            }
+          ],
+          "transform": [
+            {"filter": "datum.fiscal_year_end > 2018"},
+            {"fold": ["net_contrib_bn", "other_bn"], "as": ["part", "value"]},
+            {
+              "calculate": "datum.part == 'net_contrib_bn' ? 'Net contributions (money in minus grants out)' : 'Everything else (mostly investment returns)'",
+              "as": "series"
+            }
+          ],
+          "mark": {"type": "bar", "size": 46},
+          "encoding": {
+            "x": {
+              "field": "fiscal_year_end",
+              "type": "ordinal",
+              "axis": {
+                "labelAngle": 0,
+                "labelExpr": "datum.value == 2025 ? '2025*' : datum.value",
+                "title": "Fiscal year (* 2025 is partly imputed)",
+                "titleFontWeight": "normal",
+                "titleColor": "#424245",
+                "labelFontSize": 12
+              }
+            },
+            "y": {
+              "field": "value",
+              "type": "quantitative",
+              "scale": {"domain": [-60, 90]},
+              "axis": {
+                "title": "US$ billions",
+                "values": [-40, -20, 0, 20, 40, 60, 80]
+              }
+            },
+            "color": {
+              "field": "series",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Net contributions (money in minus grants out)",
+                  "Everything else (mostly investment returns)"
+                ],
+                "range": ["#0066cc", "#d9822b"]
+              },
+              "legend": {
+                "orient": "top",
+                "title": null,
+                "labelLimit": 420,
+                "columns": 1,
+                "symbolType": "square"
+              }
+            },
+            "opacity": {
+              "condition": {"param": "selT", "value": 1},
+              "value": 0.18
+            },
+            "tooltip": [
+              {"field": "fiscal_year_end", "title": "Fiscal year"},
+              {"field": "series", "title": "Part"},
+              {
+                "field": "value",
+                "title": "Added in the year (US$ billions)",
+                "format": ".1f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {"filter": "datum.fiscal_year_end > 2018"},
+            {
+              "calculate": "'Total ' + (datum.assets_change_bn >= 0 ? '+' : '−') + format(abs(datum.assets_change_bn), '.0f')",
+              "as": "lab"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#1d1d1f"
+          },
+          "encoding": {
+            "x": {"field": "fiscal_year_end", "type": "ordinal"},
+            "y": {
+              "datum": -53,
+              "type": "quantitative",
+              "scale": {"domain": [-60, 90]},
+              "axis": null
+            },
+            "text": {"field": "lab", "type": "nominal"}
+          }
+        },
+        {
+          "mark": {"type": "line", "strokeWidth": 1.5, "color": "#1d1d1f"},
+          "encoding": {
+            "x": {"field": "fiscal_year_end", "type": "ordinal"},
+            "y": {
+              "field": "sp500_return_pct",
+              "type": "quantitative",
+              "scale": {"domain": [-33.333333333333336, 50]},
+              "axis": {
+                "orient": "right",
+                "values": [-30, -20, -10, 0, 10, 20, 30, 40, 50],
+                "grid": false,
+                "title": "S&P 500 price return, %",
+                "titleColor": "#1d1d1f",
+                "labelColor": "#1d1d1f",
+                "domainColor": "#1d1d1f",
+                "tickColor": "#1d1d1f"
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "color": "#1d1d1f",
+            "opacity": 1,
+            "size": 42
+          },
+          "encoding": {
+            "x": {"field": "fiscal_year_end", "type": "ordinal"},
+            "y": {
+              "field": "sp500_return_pct",
+              "type": "quantitative",
+              "scale": {"domain": [-33.333333333333336, 50]},
+              "axis": null
+            },
+            "tooltip": [
+              {"field": "fiscal_year_end", "title": "Calendar year"},
+              {
+                "field": "sp500_return_pct",
+                "title": "S&P 500 price return, %",
+                "format": ".1f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {"filter": "datum.fiscal_year_end == 2018"},
+            {"calculate": "'S&P 500 (right axis)'", "as": "splab"}
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 8,
+            "dy": 16,
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "color": "#1d1d1f"
+          },
+          "encoding": {
+            "x": {"field": "fiscal_year_end", "type": "ordinal"},
+            "y": {
+              "field": "sp500_return_pct",
+              "type": "quantitative",
+              "scale": {"domain": [-33.333333333333336, 50]},
+              "axis": null
+            },
+            "text": {"field": "splab", "type": "nominal"}
+          }
+        },
+        {
+          "data": {"values": [{"y": 0}]},
+          "mark": {"type": "rule", "color": "#1d1d1f", "strokeWidth": 1},
+          "encoding": {
+            "y": {
+              "field": "y",
+              "type": "quantitative",
+              "scale": {"domain": [-60, 90]},
+              "axis": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "text": "How those pieces add up to total assets (US$ billions)",
+        "anchor": "start",
+        "fontSize": 14,
+        "fontWeight": "bold"
+      },
+      "width": 560,
+      "height": 300,
+      "layer": [
+        {
+          "params": [
+            {
+              "name": "selB",
+              "select": {"type": "point", "fields": ["series"]},
+              "bind": "legend"
+            }
+          ],
+          "transform": [
+            {
+              "fold": ["base_bn", "cum_net_bn", "cum_other_bn"],
+              "as": ["part", "value"]
+            },
+            {
+              "calculate": "datum.part == 'base_bn' ? 'Starting balance (2018)' : (datum.part == 'cum_net_bn' ? 'Net contributions (money in minus grants out)' : 'Everything else (mostly investment returns)')",
+              "as": "series"
+            },
+            {
+              "calculate": "datum.part == 'base_bn' ? 0 : (datum.part == 'cum_other_bn' ? 1 : 2)",
+              "as": "ord"
+            }
+          ],
+          "mark": {"type": "bar", "size": 46},
+          "encoding": {
+            "x": {
+              "field": "fiscal_year_end",
+              "type": "ordinal",
+              "axis": {
+                "labelAngle": 0,
+                "labelExpr": "datum.value == 2025 ? '2025*' : datum.value",
+                "title": "Fiscal year (* 2025 is partly imputed)",
+                "titleFontWeight": "normal",
+                "titleColor": "#424245",
+                "labelFontSize": 12
+              }
+            },
+            "y": {
+              "field": "value",
+              "type": "quantitative",
+              "stack": "zero",
+              "scale": {"domain": [0, 440]},
+              "axis": {
+                "title": "US$ billions",
+                "values": [0, 100, 200, 300, 400]
+              }
+            },
+            "color": {
+              "field": "series",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Net contributions (money in minus grants out)",
+                  "Everything else (mostly investment returns)",
+                  "Starting balance (2018)"
+                ],
+                "range": ["#0066cc", "#d9822b", "#c9c9cf"]
+              },
+              "legend": {
+                "orient": "top",
+                "title": null,
+                "labelLimit": 420,
+                "columns": 1,
+                "symbolType": "square"
+              }
+            },
+            "order": {"field": "ord", "type": "quantitative"},
+            "opacity": {
+              "condition": {"param": "selB", "value": 1},
+              "value": 0.18
+            },
+            "tooltip": [
+              {"field": "fiscal_year_end", "title": "Fiscal year"},
+              {"field": "series", "title": "Part"},
+              {
+                "field": "value",
+                "title": "Added since 2018 (US$ billions)",
+                "format": ".1f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "calculate": "'Total ' + format(datum.assets_bn, '.0f')",
+              "as": "lab"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "dy": -9,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#1d1d1f"
+          },
+          "encoding": {
+            "x": {"field": "fiscal_year_end", "type": "ordinal"},
+            "y": {"field": "assets_bn", "type": "quantitative"},
+            "text": {"field": "lab", "type": "nominal"}
+          }
+        },
+        {
+          "data": {"values": [{"y": 0}]},
+          "mark": {"type": "rule", "color": "#1d1d1f", "strokeWidth": 1},
+          "encoding": {"y": {"field": "y", "type": "quantitative"}}
+        }
+      ]
+    }
+  ],
+  "resolve": {"scale": {"color": "independent"}},
+  "config": {
+    "font": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+    "view": {"stroke": null},
+    "axis": {
+      "labelFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+      "titleFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+      "labelColor": "#424245",
+      "titleColor": "#1d1d1f"
+    },
+    "legend": {
+      "labelFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif"
+    }
+  }
+}
