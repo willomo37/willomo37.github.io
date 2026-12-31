@@ -1,0 +1,127 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 640,
+  "height": 400,
+  "params": [
+    {
+      "name": "yr",
+      "value": 2024,
+      "bind": {
+        "input": "range",
+        "min": 2018,
+        "max": 2025,
+        "step": 1,
+        "name": "Fiscal year: "
+      }
+    },
+    {
+      "name": "stype",
+      "value": "Community Foundation",
+      "bind": {
+        "input": "select",
+        "options": [
+          "All types",
+          "National Sponsor",
+          "Community Foundation",
+          "Single-Issue Charity",
+          "Donation Processor"
+        ],
+        "name": "Sponsor type: "
+      }
+    },
+    {
+      "name": "metric",
+      "value": "DAF assets ($ billions)",
+      "bind": {
+        "input": "select",
+        "options": ["DAF assets ($ billions)", "Number of sponsors"],
+        "name": "Colour by: "
+      }
+    }
+  ],
+  "title": {
+    "text": {
+      "expr": "metric + ' by state, ' + (stype == 'All types' ? 'all sponsor types' : stype) + ', fiscal year ' + yr"
+    },
+    "subtitle": "Sponsor filing address. Grey = no sponsors of this type in the state.",
+    "anchor": "start",
+    "fontSize": 14,
+    "fontWeight": "bold",
+    "subtitleFontSize": 12,
+    "subtitleColor": "#424245"
+  },
+  "projection": {"type": "albersUsa"},
+  "layer": [
+    {
+      "data": {
+        "url": "https://vega.github.io/vega-datasets/data/us-10m.json",
+        "format": {"type": "topojson", "feature": "states"}
+      },
+      "mark": {"type": "geoshape", "fill": "#ececf0", "stroke": "white"}
+    },
+    {
+      "data": {
+        "url": "https://willomo37.github.io/daf-project/sponsors_by_state.csv"
+      },
+      "transform": [
+        {"filter": "datum.year == yr"},
+        {"filter": "stype == 'All types' || datum.type == stype"},
+        {
+          "aggregate": [
+            {"op": "count", "as": "n"},
+            {"op": "sum", "field": "assets_bn", "as": "assets"}
+          ],
+          "groupby": ["fips", "state"]
+        },
+        {
+          "calculate": "metric == 'Number of sponsors' ? datum.n : datum.assets",
+          "as": "value"
+        },
+        {"filter": "isValid(datum.value)"},
+        {
+          "lookup": "fips",
+          "from": {
+            "data": {
+              "url": "https://vega.github.io/vega-datasets/data/us-10m.json",
+              "format": {"type": "topojson", "feature": "states"}
+            },
+            "key": "id"
+          },
+          "as": "geo"
+        }
+      ],
+      "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.8},
+      "encoding": {
+        "shape": {"field": "geo", "type": "geojson"},
+        "color": {
+          "field": "value",
+          "type": "quantitative",
+          "scale": {"type": "sqrt", "range": ["#dbe9f9", "#0066cc", "#0b2a4a"]},
+          "legend": {
+            "orient": "bottom",
+            "format": "~s",
+            "title": {"expr": "metric"},
+            "titleLimit": 260,
+            "gradientLength": 260,
+            "direction": "horizontal",
+            "offset": 6,
+            "titleOrient": "top"
+          }
+        },
+        "tooltip": [
+          {"field": "state", "title": "State"},
+          {"field": "n", "title": "Sponsors"},
+          {"field": "assets", "title": "DAF assets ($B)", "format": ",.2f"}
+        ]
+      }
+    }
+  ],
+  "config": {
+    "font": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+    "view": {"stroke": null},
+    "legend": {
+      "labelFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+      "titleFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif"
+    }
+  }
+}
