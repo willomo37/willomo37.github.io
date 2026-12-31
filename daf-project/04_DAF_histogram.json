@@ -2,30 +2,11 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "data": {"url": "https://willomo37.github.io/daf-project/daf_payout_all.csv"},
   "params": [
-    {
-      "name": "yr",
-      "value": 2024,
-      "bind": {
-        "input": "range",
-        "min": 2019,
-        "max": 2025,
-        "step": 1,
-        "name": "Fiscal year: "
-      }
-    },
+    {"name": "yr", "value": 2024, "bind": {"input": "range", "min": 2019, "max": 2025, "step": 1, "name": "Fiscal year: "}},
     {
       "name": "stype",
       "value": "All types",
-      "bind": {
-        "input": "select",
-        "options": [
-          "All types",
-          "National Sponsor",
-          "Community Foundation",
-          "Single-Issue Charity"
-        ],
-        "name": "Sponsor type: "
-      }
+      "bind": {"input": "select", "options": ["All types", "National Sponsor", "Community Foundation", "Single-Issue Charity"], "name": "Sponsor type: "}
     }
   ],
   "transform": [
@@ -33,19 +14,11 @@
     {"filter": "stype == 'All types' || datum.type == stype"},
     {"filter": "datum.type != 'Donation Processor'"},
     {"calculate": "min(datum.payout_boy, 0.5)", "as": "payout"},
-    {
-      "joinaggregate": [
-        {"op": "count", "as": "n_total"},
-        {"op": "sum", "field": "boy_assets", "as": "assets_total"}
-      ]
-    },
+    {"joinaggregate": [{"op": "count", "as": "n_total"}, {"op": "sum", "field": "boy_assets", "as": "assets_total"}]},
     {"calculate": "1 / datum.n_total", "as": "sponsors"},
     {"calculate": "datum.boy_assets / datum.assets_total", "as": "assets"},
     {"fold": ["sponsors", "assets"], "as": ["measure", "share"]},
-    {
-      "calculate": "datum.measure == 'sponsors' ? 'Share of sponsors' : 'Share of money (assets)'",
-      "as": "series"
-    }
+    {"calculate": "datum.measure == 'sponsors' ? 'Share of sponsors' : 'Share of money (assets)'", "as": "series"}
   ],
   "width": 560,
   "height": 130,
@@ -56,47 +29,25 @@
       "type": "nominal",
       "title": null,
       "sort": ["Share of sponsors", "Share of money (assets)"],
-      "header": {
-        "labelOrient": "top",
-        "labelAnchor": "start",
-        "labelAngle": 0,
-        "labelFontSize": 13,
-        "labelFontWeight": "bold"
-      }
+      "header": {"labelOrient": "top", "labelAnchor": "start", "labelAngle": 0, "labelFontSize": 13, "labelFontWeight": "bold"}
     },
     "x": {
       "field": "payout",
       "bin": {"step": 0.05, "extent": [0, 0.55]},
       "axis": {
-        "title": "Payout rate (grants ÷ prior year-end assets); last bar = 50% and above",
+        "title": "Payout rate (grants ÷ prior year-end assets)",
         "labelExpr": "datum.value >= 0.55 ? '' : (datum.value >= 0.5 ? '50%+' : format(datum.value, '.0%'))",
         "grid": false
       }
     },
-    "y": {
-      "aggregate": "sum",
-      "field": "share",
-      "scale": {"domain": [0, 0.55]},
-      "axis": {"format": "%", "title": null, "tickCount": 5}
-    },
+    "y": {"aggregate": "sum", "field": "share", "scale": {"domain": [0, 0.55]}, "axis": {"format": "%", "title": null, "tickCount": 5}},
     "color": {
       "field": "series",
       "type": "nominal",
       "legend": null,
-      "scale": {
-        "domain": ["Share of sponsors", "Share of money (assets)"],
-        "range": ["#d9822b", "#0066cc"]
-      }
+      "scale": {"domain": ["Share of sponsors", "Share of money (assets)"], "range": ["#0066cc", "#d9822b"]}
     },
-    "tooltip": [
-      {"field": "series", "title": "Measure"},
-      {
-        "field": "share",
-        "aggregate": "sum",
-        "title": "Share in this bin",
-        "format": ".1%"
-      }
-    ]
+    "tooltip": [{"field": "series", "title": "Measure"}, {"field": "share", "aggregate": "sum", "title": "Share in this bin", "format": ".1%"}]
   },
   "config": {
     "font": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
@@ -107,5 +58,6 @@
       "labelColor": "#424245",
       "titleColor": "#1d1d1f"
     }
-  }
+  },
+  "resolve": {"axis": {"x": "independent"}}
 }
