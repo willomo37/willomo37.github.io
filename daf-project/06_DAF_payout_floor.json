@@ -1,0 +1,216 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "params": [
+    {
+      "name": "yr",
+      "value": 2024,
+      "bind": {
+        "input": "range",
+        "min": 2019,
+        "max": 2025,
+        "step": 1,
+        "name": "Fiscal year: "
+      }
+    }
+  ],
+  "vconcat": [
+    {
+      "title": {
+        "text": "Where the money sits, by sponsors' payout rate",
+        "subtitle": "US$ billions of prior year-end assets (share of all assets)",
+        "anchor": "start",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "subtitleFontSize": 12,
+        "subtitleColor": "#424245"
+      },
+      "data": {
+        "url": "https://willomo37.github.io/daf-project/daf_payout_bands.csv"
+      },
+      "width": 560,
+      "height": 200,
+      "transform": [
+        {"filter": "datum.fiscal_year_end == yr"},
+        {"calculate": "datum.assets_bn * 1.25", "as": "headroom"},
+        {
+          "calculate": "'$' + format(datum.assets_bn, datum.assets_bn < 10 ? '.1f' : '.0f') + 'B (' + format(datum.assets_share_pct, datum.assets_share_pct < 10 ? '.1f' : '.0f') + '%)'",
+          "as": "lab"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {"type": "bar", "size": 58, "color": "#0066cc"},
+          "encoding": {
+            "x": {
+              "field": "band",
+              "type": "ordinal",
+              "sort": ["Under 5%", "5-10%", "10-15%", "15-20%", "20% and over"],
+              "axis": {
+                "title": "Sponsor's payout rate (grants ÷ prior year-end assets)",
+                "labelAngle": 0,
+                "titleFontWeight": "normal",
+                "titleColor": "#424245"
+              }
+            },
+            "y": {
+              "field": "assets_bn",
+              "type": "quantitative",
+              "axis": {"title": "US$ billions", "tickCount": 4}
+            },
+            "tooltip": [
+              {"field": "band", "title": "Payout rate band"},
+              {
+                "field": "assets_bn",
+                "title": "Assets (US$ billions)",
+                "format": ".1f"
+              },
+              {
+                "field": "assets_share_pct",
+                "title": "Share of all assets (%)",
+                "format": ".1f"
+              },
+              {"field": "sponsors", "title": "Sponsors"}
+            ]
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "dy": -7,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#1d1d1f"
+          },
+          "encoding": {
+            "x": {
+              "field": "band",
+              "type": "ordinal",
+              "sort": ["Under 5%", "5-10%", "10-15%", "15-20%", "20% and over"]
+            },
+            "y": {"field": "assets_bn", "type": "quantitative"},
+            "text": {"field": "lab", "type": "nominal"}
+          }
+        },
+        {
+          "mark": {"type": "point", "opacity": 0},
+          "encoding": {
+            "x": {
+              "field": "band",
+              "type": "ordinal",
+              "sort": ["Under 5%", "5-10%", "10-15%", "15-20%", "20% and over"]
+            },
+            "y": {"field": "headroom", "type": "quantitative"}
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "text": "What a minimum payout would release",
+        "subtitle": "Extra grants a year if sponsors below it paid at least that rate (US$ billions; % increase in grants)",
+        "anchor": "start",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "subtitleFontSize": 12,
+        "subtitleColor": "#424245"
+      },
+      "data": {
+        "url": "https://willomo37.github.io/daf-project/daf_floor_table.csv"
+      },
+      "width": 560,
+      "height": 200,
+      "transform": [
+        {"filter": "datum.year == yr"},
+        {"calculate": "datum.extra_grants_bn * 1.25", "as": "headroom"},
+        {
+          "calculate": "'+$' + format(datum.extra_grants_bn, '.2f') + 'B (+' + format(datum.extra_as_pct_of_grants, '.1f') + '%)'",
+          "as": "lab"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {"type": "bar", "size": 58, "color": "#d9822b"},
+          "encoding": {
+            "x": {
+              "field": "floor_pct",
+              "type": "ordinal",
+              "sort": [5, 10, 15, 20],
+              "axis": {
+                "title": "Minimum payout rate",
+                "labelExpr": "datum.value + '%'",
+                "labelAngle": 0,
+                "titleFontWeight": "normal",
+                "titleColor": "#424245"
+              }
+            },
+            "y": {
+              "field": "extra_grants_bn",
+              "type": "quantitative",
+              "scale": {"zero": true},
+              "axis": {"title": "US$ billions a year", "tickCount": 4}
+            },
+            "tooltip": [
+              {"field": "floor_pct", "title": "Minimum payout rate (%)"},
+              {
+                "field": "extra_grants_bn",
+                "title": "Extra grants (US$ billions)",
+                "format": ".2f"
+              },
+              {
+                "field": "extra_as_pct_of_grants",
+                "title": "Increase in that year's grants (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "assets_share_below_pct",
+                "title": "Share of assets held by sponsors below it (%)",
+                "format": ".1f"
+              }
+            ]
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "dy": -7,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#1d1d1f"
+          },
+          "encoding": {
+            "x": {
+              "field": "floor_pct",
+              "type": "ordinal",
+              "sort": [5, 10, 15, 20]
+            },
+            "y": {"field": "extra_grants_bn", "type": "quantitative"},
+            "text": {"field": "lab", "type": "nominal"}
+          }
+        },
+        {
+          "mark": {"type": "point", "opacity": 0},
+          "encoding": {
+            "x": {
+              "field": "floor_pct",
+              "type": "ordinal",
+              "sort": [5, 10, 15, 20]
+            },
+            "y": {"field": "headroom", "type": "quantitative"}
+          }
+        }
+      ]
+    }
+  ],
+  "resolve": {"scale": {"y": "independent"}},
+  "config": {
+    "font": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+    "view": {"stroke": null},
+    "axis": {
+      "labelFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+      "titleFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+      "labelColor": "#424245",
+      "titleColor": "#1d1d1f"
+    }
+  },
+  "padding": {"top": 25, "left": 10, "right": 25, "bottom": 35}
+}
