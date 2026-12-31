@@ -1,0 +1,159 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {"url": "https://willomo37.github.io/daf-project/daf_yearly.csv"},
+  "transform": [
+    {
+      "fold": ["assets_bn", "contributions_bn", "grants_bn"],
+      "as": ["measure", "value"]
+    },
+    {
+      "calculate": "datum.measure == 'assets_bn' ? 'Assets at year end' : (datum.measure == 'contributions_bn' ? 'Contributions in' : 'Grants out')",
+      "as": "series"
+    },
+    {
+      "calculate": "datum.series == 'Grants out' ? -datum.value : datum.value",
+      "as": "signed"
+    }
+  ],
+  "width": 560,
+  "height": 420,
+  "encoding": {
+    "x": {
+      "field": "fiscal_year_end",
+      "type": "quantitative",
+      "scale": {"domain": [2018, 2027.4]},
+      "axis": {
+        "format": "d",
+        "values": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+        "title": "Fiscal year (hollow marker: 2025 is partly imputed)",
+        "grid": false,
+        "titleFontWeight": "normal",
+        "titleColor": "#424245"
+      }
+    },
+    "y": {
+      "field": "signed",
+      "type": "quantitative",
+      "scale": {"domain": [-110, 420]},
+      "axis": {
+        "title": "US$ billions (grants shown below zero)",
+        "format": "~s",
+        "values": [-100, 0, 100, 200, 300, 400]
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [{"filter": "datum.series == 'Assets at year end'"}],
+      "mark": {
+        "type": "area",
+        "color": "#e3e3e8",
+        "line": {"color": "#1d1d1f", "strokeWidth": 3}
+      }
+    },
+    {
+      "transform": [{"filter": "datum.series == 'Contributions in'"}],
+      "mark": {"type": "area", "color": "#0066cc", "opacity": 0.28}
+    },
+    {
+      "transform": [{"filter": "datum.series == 'Grants out'"}],
+      "mark": {"type": "area", "color": "#c0392b", "opacity": 0.28}
+    },
+    {
+      "transform": [{"filter": "datum.series != 'Assets at year end'"}],
+      "mark": {"type": "line", "strokeWidth": 3},
+      "encoding": {
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Assets at year end", "Contributions in", "Grants out"],
+            "range": ["#1d1d1f", "#0066cc", "#c0392b"]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "strokeWidth": 2,
+        "opacity": 1
+      },
+      "encoding": {
+        "stroke": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Assets at year end", "Contributions in", "Grants out"],
+            "range": ["#1d1d1f", "#0066cc", "#c0392b"]
+          },
+          "legend": null
+        },
+        "fill": {
+          "condition": {
+            "test": "datum.fiscal_year_end == 2025",
+            "value": "white"
+          },
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Assets at year end", "Contributions in", "Grants out"],
+            "range": ["#1d1d1f", "#0066cc", "#c0392b"]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {"field": "series", "title": "Measure"},
+          {"field": "fiscal_year_end", "title": "Fiscal year", "format": "d"},
+          {"field": "value", "title": "US$ billions", "format": ".2f"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"filter": "datum.fiscal_year_end == 2025"},
+        {
+          "calculate": "datum.series + ': ' + (datum.series == 'Grants out' ? '-' : '') + format(datum.value, '.1f')",
+          "as": "lab"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {"field": "lab", "type": "nominal"},
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Assets at year end", "Contributions in", "Grants out"],
+            "range": ["#1d1d1f", "#0066cc", "#c0392b"]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "data": {"values": [{"y": 0}]},
+      "mark": {"type": "rule", "color": "#1d1d1f", "strokeWidth": 1.5},
+      "encoding": {"y": {"field": "y", "type": "quantitative"}}
+    }
+  ],
+  "config": {
+    "font": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+    "view": {"stroke": null},
+    "axis": {
+      "labelFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+      "titleFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+      "labelColor": "#424245",
+      "titleColor": "#1d1d1f"
+    }
+  }
+}
