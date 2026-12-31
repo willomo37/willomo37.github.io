@@ -1,145 +1,242 @@
-<!-- This HTML file provides a simple example of a portfolio page. It contains a header, a few sections, and a few charts. -->
-<!-- It works with the three css files in this folder: example1.css, example2.css and example3.css. -->
-<!-- The HTML file defines the structure of the page, and the CSS files define how it looks. -->
-<!-- The CSS examples are all designed to work with this page. Try swapping them out on line 29 and see what happens. -->
-
-<!-- Take a look around and make your own copy to adapt for your own use. -->
-
-<!-- This is a comment -->
-<!-- Comments are not displayed in the browser -->
-<!-- They can be used to leave notes in the code -->
-
 <!DOCTYPE html>
-<html> 
-    <!-- HTML is heirarchial: tags like this define elements on the page. 
-    Each tag does something different. For example:
-        - The <html> tag defines the whole document.
-        - The <h1> tag defines a large heading
-        - The <p> tag defines a paragraph
-        - Tags appear as an opening <div> and closing </div> pair
-    -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Page title]</title>
+<meta name="description" content="[One-sentence description of the project]">
 
-<head>    
-    <!-- The head tag links to resources our page needs and defines information about it. Tags in the <head> aren't displayed on the page. -->
+<!-- TODO: change this to the exact filename of your site stylesheet (case-sensitive) -->
+<link rel="stylesheet" href="Example3.css">
 
-    <!-- This is a link to a stylesheet which contains rules about how each element on the page should be defined-->
-    <!-- Try swapping example1.css to another, and take a look at example1.css to see if you understand it-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="Example3.css">
-    <title>My Portfolio</title> <!-- The title displayed in the browser tab, not on the page itself -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- This is a link to the vega-lite which we're using to make graphs -->
-    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<style>
+  /* Project-only additions. Everything else comes from your main stylesheet. */
+  .skip { position: absolute; left: -9999px; top: 0; background: #1d1d1f; color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 20; }
+  .skip:focus { left: 12px; top: 12px; }
+  a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #0066cc; outline-offset: 2px; border-radius: 4px; }
 
-    <style>
-        #chartGrid {
-            display: flex;
-        }
-        
-    </style>
+  .hero { padding: 24px 0 8px; }
+  .hook { display: flex; justify-content: center; align-items: baseline; gap: 20px; flex-wrap: wrap; margin: 24px 0 8px; }
+  .hook .num { font-size: clamp(2.4rem, 8vw, 4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+  .hook .num small { display: block; font-size: 0.95rem; font-weight: 400; color: #6e6e73; letter-spacing: 0; margin-top: 6px; }
+
+  section h3 { max-width: 680px; margin-left: auto; margin-right: auto; text-wrap: balance; }
+  figure > div { max-width: 100%; }
+  .placeholder { border: 2px dashed #d2d2d7; border-radius: 16px; padding: 48px 24px; color: #6e6e73; background: #fbfbfd; min-width: min(560px, 100%); }
+
+  /* Vega-Lite controls (sliders, dropdowns) */
+  .vega-bindings { font-size: 0.95rem; margin-top: 12px; text-align: left; }
+  .vega-bindings label { margin-right: 16px; }
+  .vega-bindings select, .vega-bindings input[type="range"] { margin-left: 6px; }
+
+  .text-block { max-width: 680px; margin: 0 auto; text-align: left; }
+</style>
 </head>
+<body>
 
-<body> 
-<!-- The body tag contains the elements that visitors to our page will see. -->
-    <h1 class="big" style="margin-bottom: 0px;"> <!-- We have added a class to the header called "big" which we can use to style it in the CSS -->
-        <!-- This is a header, it is the largest text on the page -->
-        William James Omohundro
-    </h1>
-    <p style="margin-top: 0px; color: darkblue">
-        <!-- we're setting the margin to 0px so the header and authour name are close together -->
-        LSE MPA PP343 | <a href="https://www.linkedin.com/in/william-omohundro/?isSelfProfile=true">LinkedIn</a> | <a
-            href="https://willomo37.github.io/">GitHub</a>
-    </p>
-    <h3 class="small"> <!-- We have added a class to the header called "small" which we can use to style it in the CSS -->
-        Welcome to my PP343 Automated Data Visualization website! This webstite is a portfolio of my work this semester. 
-    </h3>
+<a class="skip" href="#main">Skip to content</a>
 
-    <!-- We're organising the page into sections, with each section containing a chart, title and a description -->
-    <section>
-        <div class="chart-description">
-            <h2>Chart 1: Relationship of GDP and Life Expectancy</h2>
-            <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-                We've organised the page into sections, with each section containing a chart, title and a description. Here, we can describe the chart and give some context.
-                As a first example, we're using a basic chart from our repo.
-            </p>
-        </div>
-        <figure id="Location1"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-    </section>
+<nav class="week-nav" aria-label="Sections">
+  <a href="index.html">Home</a><!-- TODO: adjust to your home page filename -->
+  <a href="#aims">Aims</a>
+  <a href="#chart1">Charts</a>
+  <a href="#data">Data</a>
+  <a href="#tools">Tools</a>
+  <a href="#conclusions">Conclusions</a>
+</nav>
 
-    <section>
-        <div class="chart-description">
-            <h2>Chart 2: A Forecast of Population Decline</h2>
-            <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-                We've organised the page into sections, with each section containing a chart, title and a description. Here, we can describe the chart and give some context.
-                As a first example, we're using a basic chart from our repo.
-            </p>
-        </div>
-        <figure id="Location2"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-    </section>
+<header class="hero">
+  <h1 class="big">[Your title]</h1>
+  <p class="small">[One-line aim]</p>
+  <div class="hook">
+    <div class="num">$124B<small>[label]</small></div>
+    <div class="num">$396B<small>[label]</small></div>
+  </div><!-- TODO: verify both numbers in Colab (total assets, 2018 and 2025) -->
+</header>
 
-     <section>
-        <div class="chart-description">
-            <h2>Chart 3: A Forecast of Population Decline</h2>
-            <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-                We've organised the page into sections, with each section containing a chart, title and a description. Here, we can describe the chart and give some context.
-                As a first example, we're using a basic chart from our repo.
-            </p>
-        </div>
-        <figure id="Location3"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-    </section>
-    <!-- Do you want to add more sections? -->
-        <!-- Try copying pasting the section above -->
-        <!-- You'll need to change the id of the figure "<figure id="Location3"... -->
-        <!-- ... and add a new variable for the graph spec in the script at the bottom of the page -->
-    <section>
-        <div class="chart-description">
-            <h2>Chart 4: UK CPIH Annual Rate</h2>
-            <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-                We've organised the page into sections, with each section containing a chart, title and a description. Here, we can describe the chart and give some context.
-                As a first example, we're using a basic chart from our repo.
-            </p>
-        </div>
-        <figure id="Location4"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-    </section>
-    <!-- Do you want to add more sections? -->
+<main id="main">
 
-    <!-- This is a script, it's a way to run JavaScript code on the page -->
-    <script>
-        // This is a comment in JavaScript - it's a different language to HTML and CSS
+  <section id="aims">
+    <h2>Aims</h2>
+    <div class="text-block"><p>[Write the aims]</p></div>
+  </section>
 
-        let chart1 = "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json"; // We're storing the URL of the graph we want to display in a variable
-                                                                                                                    // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
+  <section id="chart1">
+    <h3>[Your claim for chart 1]</h3>
+    <figure>
+      <div id="chart-growth" role="img" aria-label="[Describe chart 1 for screen-reader users]"></div>
+    </figure>
+    <p class="sources">[Source and method note] &middot; <a href="daf_yearly.csv">Data (CSV)</a> &middot; <a href="COLAB_LINK_HERE">Notebook</a></p>
+  </section>
 
-        vegaEmbed('#Location1', chart1) // We're using the vegaEmbed function to put a graph in the element with id figure_1
-        
-        let chart2 = "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/refs/heads/main/charts/library/chartLine3.json"; // We're storing the URL of the graph we want to display in a variable
-                                                                                                                    // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
+  <section id="chart2">
+    <h3>[Your claim for chart 2]</h3>
+    <figure>
+      <<div id="chart-decomp"></div>
+    </figure>
+    <p class="sources">[Source and method note] &middot; <a href="daf-project/daf_buildup.csv">Data (CSV)</a> &middot; <a href="COLAB_LINK_HERE">Notebook</a></p>
+  </section>
 
-        vegaEmbed('#Location2', chart2) // We're using the vegaEmbed function to put a graph in the element with id figure_2
-        // Do you want to add more graphs?
-        // try defining a new variable for figure_3_spec, adding VegaEmbed for Location3, and adding a new section in the HTML
-        // e.g. 
-        // let figure_3_spec = ...
-        // vegaEmbed('#Location3', figure_3_spec)
-        let chart3 = "USGDPChart.json"; // We're storing the URL of the graph we want to display in a variable
-                                                                                                                    // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
+  <section id="chart3">
+    <h3>[Your claim for chart 3]</h3>
+    <figure>
+      <div id="chart-map"></div>
+    </figure>
+    <p class="sources">[Source and method note] &middot; <a href="daf-project/sponsors_by_state.csv">Data (CSV)</a> &middot; <a href="COLAB_LINK_HERE">Notebook</a></p>
+  </section>
 
-        vegaEmbed('#Location3', chart3) // We're using the vegaEmbed function to put a graph in the element with id figure_3
-        // Do you want to add more graphs?
+  <section id="chart4">
+    <h3>[Your claim for chart 4]</h3>
+    <figure>
+      <div id="chart-histogram" role="img" aria-label="[Describe chart 4 for screen-reader users]"></div>
+    </figure>
+    <p class="sources">[Source and method note] &middot; <a href="daf-project/daf_payout_all.csv">Data (CSV)</a> &middot; <a href="COLAB_LINK_HERE">Notebook</a></p>
+  </section>
 
-         let chart4 = "UK_CPIH_ANNUAL_RATE.json"; // We're storing the URL of the graph we want to display in a variable
-                                                                                                                    // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
+  <section id="chart5">
+    <h3>[Your claim for chart 5]</h3>
+    <figure>
+      <div id="chart-top25" class="placeholder">Chart 5: payout rate of the top 25 sponsors (to build)</div>
+    </figure>
+    <p class="sources">[Source and method note] &middot; <a href="top25_payout.csv">Data (CSV)</a> &middot; <a href="COLAB_LINK_HERE">Notebook</a></p>
+  </section>
 
-        vegaEmbed('#Location4', chart4) // We're using the vegaEmbed function to put a graph in the element with id figure_4
-        // Do you want to add more graphs?
+  <section id="chart6">
+    <h3>[Your claim for chart 6]</h3>
+    <figure>
+      <div id="chart-floor"></div>
+    </figure>
+    <p class="sources">[Source and method note] &middot; <a href="daf-project/daf_payout_bands.csv">Data (CSV)</a> &middot; <a href="daf-project/daf_floor_table.csv">Data (CSV)</a>
+  </section>
 
+  <section id="data">
+    <h2>Data</h2>
+    <div class="text-block">
+      <p>[Sources, how you accessed them, notes on automation and replication]</p>
+      <p>Code and data: <a href="https://github.com/willomo37/willomo37.github.io">GitHub repository</a></p>
+    </div>
+  </section>
 
-    </script>
+  <section id="tools">
+    <h2>Tools</h2>
+    <div class="text-block"><p>[Cleaning and analysis approach, tools, challenges and fixes]</p></div>
+  </section>
 
+  <section id="conclusions">
+    <h2>Conclusions</h2>
+    <div class="text-block"><p>[Write the conclusions]</p></div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<script>
+  const FONT = "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif";
+  const CONFIG = {
+    "font": FONT,
+    "view": {"stroke": null},
+    "axis": {"labelFont": FONT, "titleFont": FONT, "labelColor": "#424245", "titleColor": "#1d1d1f"},
+    "legend": {"labelFont": FONT, "titleFont": FONT}
+  };
+
+  // Chart 1: assets, contributions and grants by year
+  const growthSpec = {
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "data": {"url": "daf_yearly.csv"},
+    "width": 560,
+    "height": 300,
+    "layer": [
+      {
+        "transform": [
+          {"fold": ["assets_bn", "contributions_bn", "grants_bn"], "as": ["measure", "value"]},
+          {"calculate": "datum.measure == 'assets_bn' ? 'Assets at year end' : (datum.measure == 'contributions_bn' ? 'Contributions in' : 'Grants out')", "as": "series"}
+        ],
+        "mark": {"type": "line", "point": true, "strokeWidth": 3},
+        "encoding": {
+          "x": {"field": "fiscal_year_end", "type": "quantitative",
+                "scale": {"domain": [2018, 2025]},
+                "axis": {"format": "d", "tickMinStep": 1, "title": null, "grid": false}},
+          "y": {"field": "value", "type": "quantitative",
+                "axis": {"title": "US$ billions", "format": "~s"}},
+          "color": {"field": "series", "type": "nominal", "title": null,
+                    "scale": {"domain": ["Assets at year end", "Contributions in", "Grants out"],
+                              "range": ["#1d1d1f", "#0066cc", "#86868b"]},
+                    "legend": {"orient": "top-left"}},
+          "tooltip": [
+            {"field": "series", "title": "Measure"},
+            {"field": "fiscal_year_end", "title": "Year", "format": "d"},
+            {"field": "value", "title": "US$ billions", "format": ".1f"}
+          ]
+        }
+      }
+    ],
+    "config": CONFIG
+  };
+
+  // Chart 4: payout histogram, sponsors vs assets, with year slider and type dropdown
+  const histogramSpec = {
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "data": {"url": "daf_payout_all.csv"},
+    "params": [
+      {"name": "yr", "value": 2024,
+       "bind": {"input": "range", "min": 2019, "max": 2025, "step": 1, "name": "Year: "}},
+      {"name": "stype", "value": "All types",
+       "bind": {"input": "select",
+                "options": ["All types", "National Sponsor", "Community Foundation", "Single-Issue Charity"],
+                "name": "Sponsor type: "}}
+    ],
+    "transform": [
+      {"filter": "datum.fiscal_year_end == yr"},
+      {"filter": "stype == 'All types' || datum.type == stype"},
+      {"filter": "datum.type != 'Donation Processor'"},
+      {"calculate": "min(datum.payout_boy, 0.5)", "as": "payout"},
+      {"joinaggregate": [
+        {"op": "count", "as": "n_total"},
+        {"op": "sum", "field": "boy_assets", "as": "assets_total"}
+      ]},
+      {"calculate": "1 / datum.n_total", "as": "sponsors"},
+      {"calculate": "datum.boy_assets / datum.assets_total", "as": "assets"},
+      {"fold": ["sponsors", "assets"], "as": ["measure", "share"]},
+      {"calculate": "datum.measure == 'sponsors' ? 'Share of sponsors' : 'Share of money (assets)'", "as": "series"}
+    ],
+    "width": 560,
+    "height": 130,
+    "mark": {"type": "bar"},
+    "encoding": {
+      "row": {"field": "series", "type": "nominal", "title": null,
+              "sort": ["Share of sponsors", "Share of money (assets)"],
+              "header": {"labelOrient": "top", "labelAnchor": "start", "labelAngle": 0,
+                         "labelFontSize": 13, "labelFontWeight": "bold"}},
+      "x": {"field": "payout", "bin": {"step": 0.05, "extent": [0, 0.55]},
+            "axis": {"title": "Payout rate (grants ÷ prior year-end assets); last bar = 50% and above",
+                     "labelExpr": "datum.value >= 0.55 ? '' : (datum.value >= 0.5 ? '50%+' : format(datum.value, '.0%'))",
+                     "grid": false}},
+      "y": {"aggregate": "sum", "field": "share", "scale": {"domain": [0, 0.55]},
+            "axis": {"format": "%", "title": null, "tickCount": 5}},
+      "color": {"field": "series", "type": "nominal", "legend": null,
+                "scale": {"domain": ["Share of sponsors", "Share of money (assets)"],
+                          "range": ["#86868b", "#0066cc"]}},
+      "tooltip": [
+        {"field": "series", "title": "Measure"},
+        {"field": "share", "aggregate": "sum", "title": "Share in this bin", "format": ".1%"}
+      ]
+    },
+    "config": CONFIG
+  };
+
+  vegaEmbed("#chart-growth", "daf-project/01_DAF_yearly_totals.json", {actions: false}).catch(console.error);
+  vegaEmbed("#chart-decomp", "daf-project/02_DAF_net_contributions_sp500.json", {actions: false}).catch(console.error);
+  vegaEmbed("#chart-map", "daf-project/03_DAF_sponsor_map.json", {actions: false}).catch(console.error);
+  vegaEmbed("#chart-histogram", "daf-project/04_DAF_histogram.json", {actions: false}).catch(console.error);
+  vegaEmbed("#chart-floor", "daf-project/06_DAF_payout_floor.json", {actions: false}).catch(console.error);
+  
+  // Word-count helper: open the browser console (F12) to see the visible words in <main> (limit: 800)
+  window.addEventListener("load", () => {
+    const words = document.querySelector("main").innerText.trim().split(/\s+/).length;
+    console.log("Visible words in <main>:", words, "(limit: 800)");
+  });
+</script>
 </body>
-    
 </html>
