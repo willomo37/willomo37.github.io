@@ -1,0 +1,176 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {"url": "https://willomo37.github.io/daf-project/payout_compare.csv"},
+  "transform": [{"filter": "datum.year >= 2016"}],
+  "width": 560,
+  "height": 340,
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "scale": {"domain": [2015.6, 2025.9], "nice": false},
+      "axis": {
+        "format": "d",
+        "tickMinStep": 1,
+        "title": "Year (foundations: IRS tax year; DAFs: fiscal year)",
+        "titleFontWeight": "normal",
+        "titleColor": "#424245",
+        "grid": false,
+        "values": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+      }
+    },
+    "y": {
+      "field": "payout_pct",
+      "type": "quantitative",
+      "scale": {"domain": [0, 32]},
+      "axis": {"title": "Payout rate (%)", "values": [0, 5, 10, 15, 20, 25, 30]}
+    }
+  },
+  "layer": [
+    {
+      "params": [
+        {
+          "name": "sel",
+          "select": {"type": "point", "fields": ["series"]},
+          "bind": "legend"
+        }
+      ],
+      "mark": {"type": "line", "strokeWidth": 3},
+      "encoding": {
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Private foundations (IRS)", "Donor-advised funds"],
+            "range": ["#0066cc", "#d9822b"]
+          },
+          "legend": {
+            "orient": "top",
+            "title": null,
+            "columns": 1,
+            "symbolType": "stroke",
+            "labelLimit": 320
+          }
+        },
+        "opacity": {"condition": {"param": "sel", "value": 1}, "value": 0.2}
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "strokeWidth": 2,
+        "opacity": 1
+      },
+      "encoding": {
+        "stroke": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Private foundations (IRS)", "Donor-advised funds"],
+            "range": ["#0066cc", "#d9822b"]
+          },
+          "legend": null
+        },
+        "fill": {
+          "condition": {
+            "test": "datum.series == 'Donor-advised funds' && datum.year == 2025",
+            "value": "white"
+          },
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Private foundations (IRS)", "Donor-advised funds"],
+            "range": ["#0066cc", "#d9822b"]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {"field": "series", "title": "Measure"},
+          {"field": "year", "title": "Year", "format": "d"},
+          {"field": "payout_pct", "title": "Payout rate (%)", "format": ".1f"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [{"op": "max", "field": "year", "as": "last_year"}],
+          "groupby": ["series"],
+          "frame": [null, null]
+        },
+        {"filter": "datum.year == datum.last_year"},
+        {"calculate": "format(datum.payout_pct, '.1f') + '%'", "as": "lab"}
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {"field": "lab", "type": "nominal"},
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Private foundations (IRS)", "Donor-advised funds"],
+            "range": ["#0066cc", "#d9822b"]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [{"y": 5, "t": "5% annual minimum for private foundations"}]
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "strokeDash": [5, 4],
+            "color": "#1d1d1f",
+            "strokeWidth": 1.2
+          },
+          "encoding": {
+            "y": {"field": "y", "type": "quantitative"},
+            "x": {"value": 0},
+            "x2": {"value": 560}
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "bottom",
+            "dx": 4,
+            "dy": -4,
+            "fontSize": 11,
+            "color": "#424245"
+          },
+          "encoding": {
+            "y": {"field": "y", "type": "quantitative"},
+            "text": {"field": "t", "type": "nominal"},
+            "x": {"value": 0}
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+    "view": {"stroke": null},
+    "axis": {
+      "labelFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+      "titleFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif",
+      "labelColor": "#424245",
+      "titleColor": "#1d1d1f"
+    },
+    "legend": {
+      "labelFont": "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Arial, sans-serif"
+    }
+  }
+}
