@@ -2,18 +2,12 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "data": {"url": "https://willomo37.github.io/daf-project/daf_yearly.csv"},
   "transform": [
-    {
-      "fold": ["assets_bn", "contributions_bn", "grants_bn"],
-      "as": ["measure", "value"]
-    },
+    {"fold": ["assets_bn", "contributions_bn", "grants_bn"], "as": ["measure", "value"]},
     {
       "calculate": "datum.measure == 'assets_bn' ? 'Assets at year end' : (datum.measure == 'contributions_bn' ? 'Contributions in' : 'Grants out')",
       "as": "series"
     },
-    {
-      "calculate": "datum.series == 'Grants out' ? -datum.value : datum.value",
-      "as": "signed"
-    }
+    {"calculate": "datum.series == 'Grants out' ? -datum.value : datum.value", "as": "signed"}
   ],
   "width": 560,
   "height": 420,
@@ -35,21 +29,13 @@
       "field": "signed",
       "type": "quantitative",
       "scale": {"domain": [-110, 420]},
-      "axis": {
-        "title": "US$ billions (grants shown below zero)",
-        "format": "~s",
-        "values": [-100, 0, 100, 200, 300, 400]
-      }
+      "axis": {"title": "US$ billions (grants shown below zero)", "format": "~s", "values": [-100, 0, 100, 200, 300, 400]}
     }
   },
   "layer": [
     {
       "transform": [{"filter": "datum.series == 'Assets at year end'"}],
-      "mark": {
-        "type": "area",
-        "color": "#e3e3e8",
-        "line": {"color": "#1d1d1f", "strokeWidth": 3}
-      }
+      "mark": {"type": "area", "color": "#e3e3e8", "line": {"color": "#1d1d1f", "strokeWidth": 3}}
     },
     {
       "transform": [{"filter": "datum.series == 'Contributions in'"}],
@@ -57,7 +43,7 @@
     },
     {
       "transform": [{"filter": "datum.series == 'Grants out'"}],
-      "mark": {"type": "area", "color": "#c0392b", "opacity": 0.28}
+      "mark": {"type": "area", "color": "#d9822b", "opacity": 0.28}
     },
     {
       "transform": [{"filter": "datum.series != 'Assets at year end'"}],
@@ -68,40 +54,31 @@
           "type": "nominal",
           "scale": {
             "domain": ["Assets at year end", "Contributions in", "Grants out"],
-            "range": ["#1d1d1f", "#0066cc", "#c0392b"]
+            "range": ["#1d1d1f", "#0066cc", "#d9822b"]
           },
           "legend": null
         }
       }
     },
     {
-      "mark": {
-        "type": "point",
-        "filled": true,
-        "size": 70,
-        "strokeWidth": 2,
-        "opacity": 1
-      },
+      "mark": {"type": "point", "filled": true, "size": 70, "strokeWidth": 2, "opacity": 1},
       "encoding": {
         "stroke": {
           "field": "series",
           "type": "nominal",
           "scale": {
             "domain": ["Assets at year end", "Contributions in", "Grants out"],
-            "range": ["#1d1d1f", "#0066cc", "#c0392b"]
+            "range": ["#1d1d1f", "#0066cc", "#d9822b"]
           },
           "legend": null
         },
         "fill": {
-          "condition": {
-            "test": "datum.fiscal_year_end == 2025",
-            "value": "white"
-          },
+          "condition": {"test": "datum.fiscal_year_end == 2025", "value": "white"},
           "field": "series",
           "type": "nominal",
           "scale": {
             "domain": ["Assets at year end", "Contributions in", "Grants out"],
-            "range": ["#1d1d1f", "#0066cc", "#c0392b"]
+            "range": ["#1d1d1f", "#0066cc", "#d9822b"]
           },
           "legend": null
         },
@@ -120,13 +97,7 @@
           "as": "lab"
         }
       ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 10,
-        "fontSize": 12,
-        "fontWeight": "bold"
-      },
+      "mark": {"type": "text", "align": "left", "dx": 10, "fontSize": 12, "fontWeight": "bold"},
       "encoding": {
         "text": {"field": "lab", "type": "nominal"},
         "color": {
@@ -134,7 +105,7 @@
           "type": "nominal",
           "scale": {
             "domain": ["Assets at year end", "Contributions in", "Grants out"],
-            "range": ["#1d1d1f", "#0066cc", "#c0392b"]
+            "range": ["#1d1d1f", "#0066cc", "#d9822b"]
           },
           "legend": null
         }

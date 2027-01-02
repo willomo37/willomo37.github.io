@@ -5,7 +5,7 @@
   "params": [
     {
       "name": "yr",
-      "value": 2024,
+      "value": 2025,
       "bind": {
         "input": "range",
         "min": 2018,
@@ -16,7 +16,7 @@
     },
     {
       "name": "stype",
-      "value": "Community Foundation",
+      "value": "All types",
       "bind": {
         "input": "select",
         "options": [
@@ -35,7 +35,7 @@
       "bind": {
         "input": "select",
         "options": ["DAF assets ($ billions)", "Number of sponsors"],
-        "name": "Colour by: "
+        "name": "Color by: "
       }
     }
   ],

@@ -3,7 +3,7 @@
   "params": [
     {
       "name": "yr",
-      "value": 2024,
+      "value": 2025,
       "bind": {
         "input": "range",
         "min": 2019,

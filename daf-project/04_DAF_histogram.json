@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "data": {"url": "https://willomo37.github.io/daf-project/daf_payout_all.csv"},
   "params": [
-    {"name": "yr", "value": 2024, "bind": {"input": "range", "min": 2019, "max": 2025, "step": 1, "name": "Fiscal year: "}},
+    {"name": "yr", "value": 2025, "bind": {"input": "range", "min": 2019, "max": 2025, "step": 1, "name": "Fiscal year: "}},
     {
       "name": "stype",
       "value": "All types",
