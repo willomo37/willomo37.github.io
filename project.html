@@ -96,9 +96,9 @@
   <section id="chart5">
     <h3>[Your claim for chart 5]</h3>
     <figure>
-      <div id="chart-top25" class="placeholder">Chart 5: payout rate of the top 25 sponsors (to build)</div>
+      <div id="chart-found"></div>
     </figure>
-    <p class="sources">[Source and method note] &middot; <a href="top25_payout.csv">Data (CSV)</a> &middot; <a href="COLAB_LINK_HERE">Notebook</a></p>
+    <p class="sources">[Source and method note] &middot; <a href="daf-project/payout_compare.csv">Data (CSV)</a> &middot; <a href="COLAB_LINK_HERE">Notebook</a></p>
   </section>
 
   <section id="chart6">
@@ -230,6 +230,7 @@
   vegaEmbed("#chart-decomp", "daf-project/02_DAF_net_contributions_sp500.json", {actions: false}).catch(console.error);
   vegaEmbed("#chart-map", "daf-project/03_DAF_sponsor_map.json", {actions: false}).catch(console.error);
   vegaEmbed("#chart-histogram", "daf-project/04_DAF_histogram.json", {actions: false}).catch(console.error);
+  vegaEmbed("#chart-found", "daf-project/05_DAF_foundations_vs_daf.json", {actions: false}).catch(console.error);
   vegaEmbed("#chart-floor", "daf-project/06_DAF_payout_floor.json", {actions: false}).catch(console.error);
   
   // Word-count helper: open the browser console (F12) to see the visible words in <main> (limit: 800)
